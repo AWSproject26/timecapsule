@@ -52,6 +52,7 @@ JSON
     }
   ]
 }
+```
 
     Скриншот: ![alt text](images/Screenshot_5.png) ![alt text](images4/Screenshot_4.png) — настроенная политика бакета и вывод двух команд проверки в терминале.
 
