@@ -12,7 +12,7 @@
 ### Задание 1. Создание бакета, папок `uploads` и `backups` и загрузка файла
 В регионе `eu-central-1` создан приватный S3-бакет с включённым шифрованием по умолчанию и блокировкой публичного доступа (*Block all public access*). В корне бакета созданы префиксы (папки) `uploads/` и `backups/`, после чего в `uploads/` загружено тестовое изображение.
 
-* **Скриншот:** `![alt text](Screenshot_1.png)![alt text](Screenshot_2.png)` — структура бакета с папками `uploads` и `backups`, а также вкладка свойств (*Properties*) загруженной картинки.
+* **Скриншот:** ![alt text](images4/Screenshot_1.png)![alt text]images4/(Screenshot_2.png) — структура бакета с папками `uploads` и `backups`, а также вкладка свойств (*Properties*) загруженной картинки.
 
 ---
 
@@ -25,7 +25,7 @@ aws s3 ls s3://<имя-бакета>/uploads/
 aws s3 ls s3://<имя-бакета>/backups/
 aws s3api head-object --bucket <имя-бакета> --key uploads/<имя-картинки>
 
-    Скриншот: ![alt text](Screenshot_3.png) — вывод трёх команд aws s3 ls и метаданные объекта из head-object (ContentLength, ContentType, ETag, ServerSideEncryption).
+    Скриншот: ![alt text](images/Screenshot_3.png) — вывод трёх команд aws s3 ls и метаданные объекта из head-object (ContentLength, ContentType, ETag, ServerSideEncryption).
 
 Задание 3. Политика бакета (Bucket Policy) и проверка ограничений доступа
 
@@ -53,25 +53,25 @@ JSON
   ]
 }
 
-    Скриншот: ![alt text](Screenshot_5.png) ![alt text](Screenshot_4.png) — настроенная политика бакета и вывод двух команд проверки в терминале.
+    Скриншот: ![alt text](images/Screenshot_5.png) ![alt text](images4/Screenshot_4.png) — настроенная политика бакета и вывод двух команд проверки в терминале.
 
 Задание 4. Версионирование объектов (notes.txt), маркер удаления и откат к v1
 
 Для бакета включено версионирование (Bucket Versioning). Последовательно загружены две версии файла notes.txt (v1 и v2), затем выполнено стандартное удаление объекта, в результате чего S3 создал Delete Marker, скрывший файл при обычном чтении без удаления его предыдущих версий. Для восстановления исходного содержимого выполнено копирование или удаление маркера удаления / возврат версии v1 в качестве актуальной.
 
-    Скриншот: ![alt text](Screenshot_6.png) ![alt text](Screenshot_7.png) — список версий notes.txt с маркером удаления (Delete marker) и состояние объекта после отката к версии v1.
+    Скриншот: ![alt text](images4/Screenshot_6.png) ![alt text](images4/Screenshot_7.png) — список версий notes.txt с маркером удаления (Delete marker) и состояние объекта после отката к версии v1.
 
 Задание 5. Правило жизненного цикла (Lifecycle Rule)
 
 Настроено правило жизненного цикла (Lifecycle configuration) для автоматического управления хранением объектов (например, перевод устаревших объектов или неактуальных версий в более дешёвый класс хранения и/или их автоматическое удаление по истечении заданного количества дней).
 
-    Скриншот: ![alt text](Screenshot_8.png) — схема перехода и истечения срока действия объектов в настройках правила жизненного цикла S3.
+    Скриншот: ![alt text](images4/Screenshot_8.png) — схема перехода и истечения срока действия объектов в настройках правила жизненного цикла S3.
 
 Задание 6. Проверка подписанных URL (Presigned URLs)
 
 Сгенерирован временный подписанный URL (Presigned URL) для приватного объекта и проверена реакция Amazon S3 при попытке открыть изменённую (испорченную) ссылку с нарушенной подписью, а также ссылку с истёкшим сроком действия (Expires). В обоих случаях S3 отклоняет запрос с ошибкой 403 Forbidden (SignatureDoesNotMatch и Request has expired).
 
-    Скриншот: ![alt text](Screenshot_11.png) ![alt text](Screenshot_9.png) ![alt text](Screenshot_10.png) — XML-ответы Amazon S3 на испорченную и просроченную ссылки.
+    Скриншот: ![alt text](images4/Screenshot_11.png) ![alt text](images4/Screenshot_9.png) ![alt text](images4/Screenshot_10.png) — XML-ответы Amazon S3 на испорченную и просроченную ссылки.
 
 Ответы на контрольные вопросы
 

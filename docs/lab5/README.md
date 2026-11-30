@@ -13,22 +13,22 @@
 ### Задания 1–3. Группа подсетей, ограничение доступа, `\conninfo`, `SELECT * FROM notes` и проверки доступа
 Для размещения базы данных Amazon RDS PostgreSQL в регионе `eu-central-1` подготовлена группа подсетей (`lab5-db-subnets`) и настроен сетевой доступ так, чтобы к экземпляру БД могли подключаться только ресурсы из разрешённой группы безопасности (например, сервер приложений EC2 `ip-10-17-0-143`), без открытого публичного доступа из интернета.
 
-* **Скриншот:** `![Группа подсетей RDS](![alt text](Screenshot_1.png))` — конфигурация группы подсетей `lab5-db-subnets`.
-* **Скриншот:** `![Ограничение доступа к базе данных](![alt text](Screenshot_2.png))` — настройки `Public access: No` и правила входящего трафика `Security Group` базы данных.
-* **Скриншот:** `![Команда conninfo в psql](![alt text](Screenshot_4.png))` — вывод метакоманды `\conninfo` в `psql`, подтверждающий подключение к целевой базе данных и хосту.
-* **Скриншот:** `![Содержимое таблицы notes](![alt text](Screenshot_5.png))` — вывод запроса `SELECT * FROM notes;`.
-* **Скриншот:** `![Проверки доступа к БД](![alt text](Screenshot_7-1.png) ![alt text](Screenshot_6.png))` — результаты проверок доступа (успешное подключение с разрешённого узла и отказ в доступе/таймаут с неразрешённого источника).
+* **Скриншот:** ![Группа подсетей RDS](![alt text](images5/Screenshot_1.png)) — конфигурация группы подсетей `lab5-db-subnets`.
+* **Скриншот:** ![Ограничение доступа к базе данных](![alt text](images5/Screenshot_2.png)) — настройки `Public access: No` и правила входящего трафика `Security Group` базы данных.
+* **Скриншот:** ![Команда conninfo в psql](![alt text](images5/Screenshot_4.png)) — вывод метакоманды `\conninfo` в `psql`, подтверждающий подключение к целевой базе данных и хосту.
+* **Скриншот:** ![Содержимое таблицы notes](![alt text](images5/Screenshot_5.png)) — вывод запроса `SELECT * FROM notes;`.
+* **Скриншот:** ![Проверки доступа к БД](![alt text](images5/Screenshot_7-1.png) ![alt text](images5/Screenshot_6.png))` — результаты проверок доступа (успешное подключение с разрешённого узла и отказ в доступе/таймаут с неразрешённого источника).
 
 ---
 
 ### Задания 4–5. Реплика чтения (`Read Replica`) и восстановление после ошибки (`PITR`)
 На базе основного экземпляра развёрнута реплика для чтения и проверены её режим работы только на чтение, репликация изменений (`fourth`) и метрика задержки `ReplicaLag`. Затем смоделировано случайное удаление данных (`DELETE FROM notes;`), проверена доступность точки восстановления (`Latest restore time`), выполнено восстановление в новый экземпляр (`lab5-db-restore`) и проверены восстановленные строки.
 
-* **Скриншот:** `![Ошибка INSERT на реплике](![alt text](Screenshot_8-1.png))` — ошибка `ERROR: cannot execute INSERT in a read-only transaction` при попытке записи на реплику.
-* **Скриншот:** `![Строка fourth на реплике](![alt text](Screenshot_9-1.png))` — вывод `SELECT * FROM notes;` на реплике с реплицированной строкой `fourth`.
-* **Скриншот:** `![Метрика ReplicaLag](![alt text](Screenshot_11.png))` — график `ReplicaLag` (в секундах) на вкладке **Monitoring** реплики.
-* **Скриншот:** `![Форма восстановления PITR](![alt text](Screenshot_17.png) ![alt text](Screenshot_13.png) ![alt text](Screenshot_14.png) ![alt text](Screenshot_15.png) ![alt text](Screenshot_16.png))` — заполненная форма восстановления на момент времени (`lab5-db-restore`).
-* **Скриншот:** `![Строки таблицы notes после восстановления](![alt text](Screenshot_18.png))` — вывод `SELECT * FROM notes;` в восстановленной базе данных до удаления тестовой копии.
+* **Скриншот:** ![Ошибка INSERT на реплике](![alt text](images5/Screenshot_8-1.png)) — ошибка `ERROR: cannot execute INSERT in a read-only transaction` при попытке записи на реплику.
+* **Скриншот:** ![Строка fourth на реплике](![alt text](images5/Screenshot_9-1.png)) — вывод `SELECT * FROM notes;` на реплике с реплицированной строкой `fourth`.
+* **Скриншот:** ![Метрика ReplicaLag](![alt text](images5/Screenshot_11.png)) — график `ReplicaLag` (в секундах) на вкладке **Monitoring** реплики.
+* **Скриншот:** ![Форма восстановления PITR](![alt text](images5/Screenshot_17.png) ![alt text](images5/Screenshot_13.png) ![alt text](images5/Screenshot_14.png) ![alt text](images5/Screenshot_15.png) ![alt text](images5/Screenshot_16.png)) — заполненная форма восстановления на момент времени (`lab5-db-restore`).
+* **Скриншот:** ![Строки таблицы notes после восстановления](![alt text](images5/Screenshot_18.png)) — вывод `SELECT * FROM notes;` в восстановленной базе данных до удаления тестовой копии.
 
 ---
 
